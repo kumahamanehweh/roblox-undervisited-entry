@@ -59,6 +59,7 @@ example (ex1) also passes: it ranks g114 first and alone.
 python3 main.py /path/to/snapshot.in /path/to/answer.out
 ```
 
-Without arguments it reads the single `*.in` file under `/input` and writes
-`/output/<id>.out`. Runs in well under the 2-second cap and is fully
+Without arguments it reads the single `*.in` file under $MAKEFUN_INPUT_DIR
+(or /input) and writes $MAKEFUN_OUTPUT_DIR/<id>.out (or /output/<id>.out).
+Runs in well under the 2-second cap and is fully
 deterministic (same bytes on every run).

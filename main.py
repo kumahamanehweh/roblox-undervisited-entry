@@ -180,6 +180,14 @@ def find_case():
     if len(sys.argv) == 2:
         src = sys.argv[1]
         return src, None
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if in_dir:
+        ins = sorted(f for f in os.listdir(in_dir) if f.endswith(".in"))
+        if ins:
+            stem = ins[0][:-3]
+            return os.path.join(in_dir, ins[0]), \
+                os.path.join(out_dir, stem + ".out")
     for d in ("/input", "./input", "input"):
         if os.path.isdir(d):
             ins = sorted(f for f in os.listdir(d) if f.endswith(".in"))
